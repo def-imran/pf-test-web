@@ -5,7 +5,8 @@ import './styles.css';
 
 // Relative by default so the same build works on localhost, a VM IP, or a domain.
 const API = import.meta.env.VITE_API_URL || '/api';
-const session = localStorage.getItem('voltora-session') || crypto.randomUUID();
+const createSessionId = () => globalThis.crypto?.randomUUID?.() || `voltora-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+const session = localStorage.getItem('voltora-session') || createSessionId();
 localStorage.setItem('voltora-session', session);
 const money = (value) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
 
