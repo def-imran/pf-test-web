@@ -11,14 +11,40 @@ npm install
 npm run dev
 ```
 
-The storefront runs at `http://localhost:5173` and the API runs at `http://localhost:3001`. For a production-style single process:
+The storefront runs at `http://localhost:5173` and the API runs at `http://localhost:3001`. The Vite dev server and Express server bind to `0.0.0.0`, so they can also be reached from another device using the host machine or VM IP address.
+
+For a production-style single process:
 
 ```bash
 npm run build
 npm start
 ```
 
-The server then serves the built frontend and API from `http://localhost:3001`.
+The server then serves the built frontend and API from port `3001`. Because the frontend uses the relative `/api` path by default, the same build works on localhost, a LAN IP, a VM IP, or behind a reverse proxy/domain.
+
+### Running on a VM or LAN
+
+```bash
+git clone git@github.com:def-imran/pf-test-web.git
+cd pf-test-web
+npm install
+npm run build
+HOST=0.0.0.0 PORT=3001 npm start
+```
+
+Open `http://<VM-IP>:3001` from another computer. On Windows, allow the port through the firewall, for example in an elevated PowerShell:
+
+```powershell
+New-NetFirewallRule -DisplayName "Voltora 3001" -Direction Inbound -Protocol TCP -LocalPort 3001 -Action Allow
+```
+
+On Ubuntu with UFW:
+
+```bash
+sudo ufw allow 3001/tcp
+```
+
+For a public deployment, expose only a reverse proxy such as Nginx/Caddy on ports 80/443 and proxy traffic to the Node process on port 3001. Do not expose the Node process directly to the public internet without firewall controls.
 
 ## API
 

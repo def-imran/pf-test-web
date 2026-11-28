@@ -7,7 +7,8 @@ import products from '../data/products.json' with { type: 'json' };
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const carts = new Map();
-const PORT = process.env.PORT || 3001;
+const PORT = Number(process.env.PORT) || 3001;
+const HOST = process.env.HOST || '0.0.0.0';
 
 app.use(express.json({ limit: '100kb' }));
 app.use((req, res, next) => {
@@ -84,4 +85,4 @@ app.post('/api/checkout', (req, res) => {
 const clientPath = path.resolve(__dirname, '../dist');
 app.use(express.static(clientPath));
 app.use((_req, res) => res.sendFile(path.join(clientPath, 'index.html')));
-app.listen(PORT, () => console.log(`Voltora API listening on http://localhost:${PORT}`));
+app.listen(PORT, HOST, () => console.log(`Voltora listening on http://${HOST}:${PORT}`));

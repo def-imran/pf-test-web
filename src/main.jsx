@@ -3,7 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { Search, ShoppingBag, ArrowRight, Star, ShieldCheck, Truck, RotateCcw, ChevronDown, Minus, Plus, X, Check, Menu, Sparkles } from 'lucide-react';
 import './styles.css';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
+// Relative by default so the same build works on localhost, a VM IP, or a domain.
+const API = import.meta.env.VITE_API_URL || '/api';
 const session = localStorage.getItem('voltora-session') || crypto.randomUUID();
 localStorage.setItem('voltora-session', session);
 const money = (value) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
