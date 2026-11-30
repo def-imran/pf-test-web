@@ -4,7 +4,7 @@ USER node
 
 WORKDIR /local/app
 
-COPY
+COPY /webApp/backend ./
 
 RUN 
 
