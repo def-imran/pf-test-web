@@ -1,13 +1,13 @@
-FROM 
+FROM node:22
 
-USER
+USER node
 
-WORKDIR
-
-RUN
+WORKDIR /local/app
 
 COPY
 
-EXPOSE 
+RUN 
+
+EXPOSE 3001
 
 CMD
