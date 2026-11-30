@@ -1,0 +1,13 @@
+FROM 
+
+USER
+
+WORKDIR
+
+RUN
+
+COPY
+
+EXPOSE 
+
+CMD
